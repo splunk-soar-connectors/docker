@@ -82,14 +82,20 @@ class Docker_V3Connector(BaseConnector):
         if parameter:
             try:
                 if not float(parameter).is_integer():
-                    return action_result.set_status(phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)), None
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                    ), None
 
                 parameter = int(parameter)
             except:
-                return action_result.set_status(phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                ), None
 
             if parameter < 0:
-                return action_result.set_status(phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)
+                ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -98,7 +104,10 @@ class Docker_V3Connector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Status code: {response.status_code}. Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Status code: {response.status_code}. Empty response and no information in the header",
+            ),
             None,
         )
 
@@ -129,7 +138,12 @@ class Docker_V3Connector(BaseConnector):
             resp_json = r.json()
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {err}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {err}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
@@ -137,7 +151,9 @@ class Docker_V3Connector(BaseConnector):
 
         # You should process the error returned in the json
         message = """Error from server.
-            Status Code: {} Data from server: {}""".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+            Status Code: {} Data from server: {}""".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -165,7 +181,9 @@ class Docker_V3Connector(BaseConnector):
 
         # everything else is actually an error at this point
         message = """Can't process response from server.
-            Status Code: {} Data from server: {}""".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+            Status Code: {} Data from server: {}""".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -185,7 +203,9 @@ class Docker_V3Connector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         try:
             # Create a URL to connect to
@@ -195,14 +215,21 @@ class Docker_V3Connector(BaseConnector):
             error_message = f"Error connecting to server. Invalid URL {url}"
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.ConnectionError:
-            error_message = f"Error connecting to server. Connection Refused from the Server for {url}"
+            error_message = (
+                f"Error connecting to server. Connection Refused from the Server for {url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.InvalidSchema:
-            error_message = f"Error connecting to server. No connection adapters were found for {url}"
+            error_message = (
+                f"Error connecting to server. No connection adapters were found for {url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -222,7 +249,9 @@ class Docker_V3Connector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         try:
             # Create a URL to connect to
@@ -234,7 +263,11 @@ class Docker_V3Connector(BaseConnector):
                 except Exception as e:
                     err = self._get_error_message_from_exception(e)
                     return RetVal(
-                        action_result.set_status(phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="request_body"), err)), resp_json
+                        action_result.set_status(
+                            phantom.APP_ERROR,
+                            "{} {}".format(VALID_JSON_MSG.format(key="request_body"), err),
+                        ),
+                        resp_json,
                     )
                 r = request_func(url, verify=config.get("verify_server_cert", True), json=k_data)
             else:
@@ -243,14 +276,21 @@ class Docker_V3Connector(BaseConnector):
             error_message = f"Error connecting to server. Invalid URL {url}"
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.ConnectionError:
-            error_message = f"Error connecting to server. Connection Refused from the Server for {url}"
+            error_message = (
+                f"Error connecting to server. Connection Refused from the Server for {url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.InvalidSchema:
-            error_message = f"Error connecting to server. No connection adapters were found for {url}"
+            error_message = (
+                f"Error connecting to server. No connection adapters were found for {url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"),
+                resp_json,
+            )
 
         # Below line is commented out as it sets the status_code explicitly to 200
         # This creates a problem in the error message when the original response code is something else than 200(like 500)
@@ -330,7 +370,9 @@ class Docker_V3Connector(BaseConnector):
         id = quote(str(param["id"]), safe="")
         size = param.get("size", False)
         # make rest call
-        ret_val, response = self._make_rest_call(f"/containers/{id}/json?size={size}", action_result)
+        ret_val, response = self._make_rest_call(
+            f"/containers/{id}/json?size={size}", action_result
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -340,7 +382,10 @@ class Docker_V3Connector(BaseConnector):
             response_dict = {"containerStats": response["HostConfig"]}
             action_result.add_data(response_dict)
         except KeyError:
-            return action_result.set_status(phantom.APP_ERROR, "Error occurred while fetching the 'Host Configuration' from API response")
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                "Error occurred while fetching the 'Host Configuration' from API response",
+            )
 
         # Add a dictionary that is made up of the most
         # important values from data into the summary
@@ -362,7 +407,9 @@ class Docker_V3Connector(BaseConnector):
         request_body = param["request_body"]
 
         # make rest call
-        ret_val, response = self._make_post_call(f"/containers/{id}/update", action_result, data=request_body)
+        ret_val, response = self._make_post_call(
+            f"/containers/{id}/update", action_result, data=request_body
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -398,7 +445,9 @@ class Docker_V3Connector(BaseConnector):
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         # make rest call
-        ret_val, response = self._make_post_call(f"/containers/{id}/restart?t={delay}", action_result)
+        ret_val, response = self._make_post_call(
+            f"/containers/{id}/restart?t={delay}", action_result
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -466,10 +515,15 @@ class Docker_V3Connector(BaseConnector):
                 json.loads(filters)
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
-                return action_result.set_status(phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err))
+                return action_result.set_status(
+                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                )
         # make rest call
         ret_val, response = self._make_rest_call(
-            "/containers/json?all={}&limit={}&size={}&filters={}".format(all, limit, size, quote(str(filters), safe="")), action_result
+            "/containers/json?all={}&limit={}&size={}&filters={}".format(
+                all, limit, size, quote(str(filters), safe="")
+            ),
+            action_result,
         )
 
         if phantom.is_fail(ret_val):
@@ -494,7 +548,10 @@ class Docker_V3Connector(BaseConnector):
             ]
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while fetching 'ID' and 'Name' from API response. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                f"Error occurred while fetching 'ID' and 'Name' from API response. {err}",
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -540,7 +597,9 @@ class Docker_V3Connector(BaseConnector):
         detachkeys = quote(str(param.get("detachkeys", "")), safe="")
 
         # make rest call
-        ret_val, response = self._make_post_call(f"/containers/{id}/start?detachKeys={detachkeys}", action_result)
+        ret_val, response = self._make_post_call(
+            f"/containers/{id}/start?detachKeys={detachkeys}", action_result
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -572,11 +631,16 @@ class Docker_V3Connector(BaseConnector):
                 json.loads(filters)
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
-                return action_result.set_status(phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err))
+                return action_result.set_status(
+                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                )
         digests = param.get("digests", False)
         # make rest call
         ret_val, response = self._make_rest_call(
-            "/images/json?all={}&filters={}&digests={}".format(all, quote(str(filters), safe=""), digests), action_result
+            "/images/json?all={}&filters={}&digests={}".format(
+                all, quote(str(filters), safe=""), digests
+            ),
+            action_result,
         )
 
         if phantom.is_fail(ret_val):
@@ -592,12 +656,20 @@ class Docker_V3Connector(BaseConnector):
         summary = action_result.update_summary({})
         try:
             summary["image_data"] = [
-                {"images " + str(item): {"id": response_dict["images"][item]["Id"], "Tags": response_dict["images"][item]["RepoTags"][0]}}
+                {
+                    "images " + str(item): {
+                        "id": response_dict["images"][item]["Id"],
+                        "Tags": response_dict["images"][item]["RepoTags"][0],
+                    }
+                }
                 for item in range(len(response_dict["images"]))
             ]
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while fetching 'ID' and 'Tags' from API response. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                f"Error occurred while fetching 'ID' and 'Tags' from API response. {err}",
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -607,7 +679,9 @@ class Docker_V3Connector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
         id = quote(str(param["id"]), safe="")
         name = quote(str(param["name"]), safe="")
-        ret_val, response = self._make_post_call(f"/containers/{id}/rename?name={name}", action_result)
+        ret_val, response = self._make_post_call(
+            f"/containers/{id}/rename?name={name}", action_result
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -627,7 +701,9 @@ class Docker_V3Connector(BaseConnector):
 
         id = quote(str(param["id"]), safe="")
         signal = quote(str(param.get("signal", "")), safe="")
-        ret_val, response = self._make_post_call(f"/containers/{id}/kill?signal={signal}", action_result)
+        ret_val, response = self._make_post_call(
+            f"/containers/{id}/kill?signal={signal}", action_result
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -648,7 +724,11 @@ class Docker_V3Connector(BaseConnector):
         volumes = param.get("volumes", False)
         force = param.get("force", False)
         link = param.get("link", False)
-        ret_val, response = self._make_post_call(f"/containers/{id}?v={volumes}&force={force}&link={link}", action_result, method="delete")
+        ret_val, response = self._make_post_call(
+            f"/containers/{id}?v={volumes}&force={force}&link={link}",
+            action_result,
+            method="delete",
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -672,8 +752,12 @@ class Docker_V3Connector(BaseConnector):
                 json.loads(filters)
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
-                return action_result.set_status(phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err))
-        ret_val, response = self._make_post_call("/containers/prune?filters={}".format(quote(str(filters), safe="")), action_result)
+                return action_result.set_status(
+                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                )
+        ret_val, response = self._make_post_call(
+            "/containers/prune?filters={}".format(quote(str(filters), safe="")), action_result
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -694,7 +778,9 @@ class Docker_V3Connector(BaseConnector):
         name = quote(str(param["name"]), safe="")
         force = param.get("force", False)
         noprune = param.get("noprune", False)
-        ret_val, response = self._make_post_call(f"/images/{name}?force={force}&noprune={noprune}", action_result, method="delete")
+        ret_val, response = self._make_post_call(
+            f"/images/{name}?force={force}&noprune={noprune}", action_result, method="delete"
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -718,8 +804,12 @@ class Docker_V3Connector(BaseConnector):
                 json.loads(filters)
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
-                return action_result.set_status(phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err))
-        ret_val, response = self._make_post_call("/images/prune?filters={}".format(quote(str(filters), safe="")), action_result)
+                return action_result.set_status(
+                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                )
+        ret_val, response = self._make_post_call(
+            "/images/prune?filters={}".format(quote(str(filters), safe="")), action_result
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -754,7 +844,9 @@ class Docker_V3Connector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
         keep_storage = param.get("keep_storage", "")
         # Validate 'keep_storage' action parameter
-        ret_val, keep_storage = self._validate_integer(action_result, keep_storage, KEEP_STORAGE_ACTION_PARAM)
+        ret_val, keep_storage = self._validate_integer(
+            action_result, keep_storage, KEEP_STORAGE_ACTION_PARAM
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         all = param.get("all", False)
@@ -765,9 +857,14 @@ class Docker_V3Connector(BaseConnector):
                 json.loads(filters)
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
-                return action_result.set_status(phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err))
+                return action_result.set_status(
+                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                )
         ret_val, response = self._make_post_call(
-            "/build/prune?keep-storage={}&all={}&filters={}".format(keep_storage, all, quote(str(filters), safe="")), action_result
+            "/build/prune?keep-storage={}&all={}&filters={}".format(
+                keep_storage, all, quote(str(filters), safe="")
+            ),
+            action_result,
         )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -797,9 +894,13 @@ class Docker_V3Connector(BaseConnector):
         changes = quote(str(param.get("changes", "")), safe="")
         request_body = param["request_body"]
 
-        rest_call_endpoint = "/commit?container={0}&repo={1}&tag={2}&comment={3}&author={4}&pause={5}&changes={6}"
+        rest_call_endpoint = (
+            "/commit?container={0}&repo={1}&tag={2}&comment={3}&author={4}&pause={5}&changes={6}"
+        )
         ret_val, response = self._make_post_call(
-            rest_call_endpoint.format(container, repo, tag, comment, author, pause, changes), action_result, data=request_body
+            rest_call_endpoint.format(container, repo, tag, comment, author, pause, changes),
+            action_result,
+            data=request_body,
         )
 
         if phantom.is_fail(ret_val):
@@ -819,7 +920,9 @@ class Docker_V3Connector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
         name = quote(str(param["name"]), safe="")
         request_body = param["request_body"]
-        ret_val, response = self._make_post_call(f"/containers/create?name={name}", action_result, data=request_body)
+        ret_val, response = self._make_post_call(
+            f"/containers/create?name={name}", action_result, data=request_body
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
