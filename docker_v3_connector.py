@@ -29,7 +29,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Usage of the consts file is recommended
-from docker_v3_consts import *
+import docker_v3_consts as consts
 from docker_validation import validate_endpoint_path
 
 
@@ -58,23 +58,23 @@ class Docker_V3Connector(BaseConnector):
                     error_code = e.args[0]
                     error_msg = e.args[1]
                 elif len(e.args) == 1:
-                    error_code = ERR_CODE_MSG
+                    error_code = consts.ERR_CODE_MSG
                     error_msg = e.args[0]
             else:
-                error_code = ERR_CODE_MSG
-                error_msg = ERR_MSG_UNAVAILABLE
+                error_code = consts.ERR_CODE_MSG
+                error_msg = consts.ERR_MSG_UNAVAILABLE
         except:
-            error_code = ERR_CODE_MSG
-            error_msg = ERR_MSG_UNAVAILABLE
+            error_code = consts.ERR_CODE_MSG
+            error_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
-            if error_code in ERR_CODE_MSG:
+            if error_code in consts.ERR_CODE_MSG:
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
-            self.debug_print(PARSE_ERR_MSG)
-            error_text = PARSE_ERR_MSG
+            self.debug_print(consts.PARSE_ERR_MSG)
+            error_text = consts.PARSE_ERR_MSG
 
         return error_text
 
@@ -83,18 +83,18 @@ class Docker_V3Connector(BaseConnector):
             try:
                 if not float(parameter).is_integer():
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                        phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                     ), None
 
                 parameter = int(parameter)
             except:
                 return action_result.set_status(
-                    phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                    phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                 ), None
 
             if parameter < 0:
                 return action_result.set_status(
-                    phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)
+                    phantom.APP_ERROR, consts.NON_NEGATIVE_INTEGER_MSG.format(key=key)
                 ), None
 
         return phantom.APP_SUCCESS, parameter
@@ -265,7 +265,7 @@ class Docker_V3Connector(BaseConnector):
                     return RetVal(
                         action_result.set_status(
                             phantom.APP_ERROR,
-                            "{} {}".format(VALID_JSON_MSG.format(key="request_body"), err),
+                            "{} {}".format(consts.VALID_JSON_MSG.format(key="request_body"), err),
                         ),
                         resp_json,
                     )
@@ -441,7 +441,7 @@ class Docker_V3Connector(BaseConnector):
         id = quote(str(param["id"]), safe="")
         delay = param.get("delay", "")
         # Validate 'delay' action parameter
-        ret_val, delay = self._validate_integer(action_result, delay, DELAY_ACTION_PARAM)
+        ret_val, delay = self._validate_integer(action_result, delay, consts.DELAY_ACTION_PARAM)
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         # make rest call
@@ -504,7 +504,7 @@ class Docker_V3Connector(BaseConnector):
         all = param.get("all", False)
         limit = param.get("limit", "")
         # Validate 'limit' action parameter
-        ret_val, limit = self._validate_integer(action_result, limit, LIMIT_ACTION_PARAM)
+        ret_val, limit = self._validate_integer(action_result, limit, consts.LIMIT_ACTION_PARAM)
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         size = param.get("size", False)
@@ -516,7 +516,8 @@ class Docker_V3Connector(BaseConnector):
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
                 return action_result.set_status(
-                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                    phantom.APP_ERROR,
+                    "{} {}".format(consts.VALID_JSON_MSG.format(key="filters"), err),
                 )
         # make rest call
         ret_val, response = self._make_rest_call(
@@ -632,7 +633,8 @@ class Docker_V3Connector(BaseConnector):
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
                 return action_result.set_status(
-                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                    phantom.APP_ERROR,
+                    "{} {}".format(consts.VALID_JSON_MSG.format(key="filters"), err),
                 )
         digests = param.get("digests", False)
         # make rest call
@@ -753,7 +755,8 @@ class Docker_V3Connector(BaseConnector):
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
                 return action_result.set_status(
-                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                    phantom.APP_ERROR,
+                    "{} {}".format(consts.VALID_JSON_MSG.format(key="filters"), err),
                 )
         ret_val, response = self._make_post_call(
             "/containers/prune?filters={}".format(quote(str(filters), safe="")), action_result
@@ -805,7 +808,8 @@ class Docker_V3Connector(BaseConnector):
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
                 return action_result.set_status(
-                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                    phantom.APP_ERROR,
+                    "{} {}".format(consts.VALID_JSON_MSG.format(key="filters"), err),
                 )
         ret_val, response = self._make_post_call(
             "/images/prune?filters={}".format(quote(str(filters), safe="")), action_result
@@ -845,7 +849,7 @@ class Docker_V3Connector(BaseConnector):
         keep_storage = param.get("keep_storage", "")
         # Validate 'keep_storage' action parameter
         ret_val, keep_storage = self._validate_integer(
-            action_result, keep_storage, KEEP_STORAGE_ACTION_PARAM
+            action_result, keep_storage, consts.KEEP_STORAGE_ACTION_PARAM
         )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -858,7 +862,8 @@ class Docker_V3Connector(BaseConnector):
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
                 return action_result.set_status(
-                    phantom.APP_ERROR, "{} {}".format(VALID_JSON_MSG.format(key="filters"), err)
+                    phantom.APP_ERROR,
+                    "{} {}".format(consts.VALID_JSON_MSG.format(key="filters"), err),
                 )
         ret_val, response = self._make_post_call(
             "/build/prune?keep-storage={}&all={}&filters={}".format(
