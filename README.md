@@ -4,7 +4,7 @@ Publisher: John Wang <br>
 Connector Version: 2.0.1 <br>
 Product Vendor: Docker <br>
 Product Name: Docker <br>
-Minimum Product Version: 4.8.24304
+Minimum Product Version: 7.0.0
 
 This app uses the Docker remote API to perform a range of actions on existing containers within the user-specified domain
 

@@ -7,7 +7,7 @@
     "logo": "logo_docker_v3.svg",
     "logo_dark": "logo_docker_v3_dark.svg",
     "product_name": "Docker",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "John Wang",
     "license": "Copyright (c) John Wang, 2020-2026",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-08-04T00:09:53.453326Z",
     "package_name": "phantom_docker_v3",
     "main_module": "docker_v3_connector.py",
-    "min_phantom_version": "4.8.24304",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "host_ip": {
