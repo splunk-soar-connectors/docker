@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# File: docker_v3_connector.py
+# This source file is docker_v3_connector.py.
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 #
@@ -292,9 +292,7 @@ class Docker_V3Connector(BaseConnector):
                 resp_json,
             )
 
-        # Below line is commented out as it sets the status_code explicitly to 200
-        # This creates a problem in the error message when the original response code is something else than 200(like 500)
-        # r.status_code = 200
+        # Keep Docker's original HTTP status so _process_response can report the actual error.
         return self._process_response(r, action_result)
 
     def _cleanup_row_values(self, row):
