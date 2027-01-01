@@ -63,7 +63,7 @@ class Docker_V3Connector(BaseConnector):
             else:
                 error_code = consts.ERR_CODE_MSG
                 error_msg = consts.ERR_MSG_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = consts.ERR_CODE_MSG
             error_msg = consts.ERR_MSG_UNAVAILABLE
 
@@ -72,7 +72,7 @@ class Docker_V3Connector(BaseConnector):
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
-        except:
+        except BaseException:
             self.debug_print(consts.PARSE_ERR_MSG)
             error_text = consts.PARSE_ERR_MSG
 
@@ -87,7 +87,7 @@ class Docker_V3Connector(BaseConnector):
                     ), None
 
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return action_result.set_status(
                     phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                 ), None
